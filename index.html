@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore — Інтернет-магазин</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>TechStore</h1>
+        <p>Комп'ютерна периферія та гаджети</p>
+    </header>
+
+    <!-- Головний контейнер: картки товарів + кошик -->
+    <main class="container">
+
+        <!-- Стовпчик 1: КАРТКИ ТОВАРІВ -->
+        <section class="products-column">
+            <h2>Каталог товарів</h2>
+            <div class="products-grid">
+
+                <!-- Картка 1 -->
+                <div class="card" data-id="01">
+                    <div class="card-img">🎧</div>
+                    <h3 class="card-title">Бездротові навушники Pro</h3>
+                    <p class="card-desc">Bluetooth 5.3, до 40 годин роботи</p>
+                    <div class="card-price"><span class="price-val">2500</span> грн</div>
+
+                    <div class="counter-wrapper">
+                        <button class="counter-btn" data-action="minus">-</button>
+                        <div class="counter-current" data-counter>1</div>
+                        <button class="counter-btn" data-action="plus">+</button>
+                    </div>
+
+                    <button class="add-to-cart" data-cart>У кошик</button>
+                </div>
+
+                <!-- Картка 2 -->
+                <div class="card" data-id="02">
+                    <div class="card-img">🖱️</div>
+                    <h3 class="card-title">Ігрова мишка Ultra</h3>
+                    <p class="card-desc">Сенсор 16000 DPI, вага 65 г</p>
+                    <div class="card-price"><span class="price-val">1400</span> грн</div>
+
+                    <div class="counter-wrapper">
+                        <button class="counter-btn" data-action="minus">-</button>
+                        <div class="counter-current" data-counter>1</div>
+                        <button class="counter-btn" data-action="plus">+</button>
+                    </div>
+
+                    <button class="add-to-cart" data-cart>У кошик</button>
+                </div>
+
+                <!-- Картка 3 -->
+                <div class="card" data-id="03">
+                    <div class="card-img">⌨️</div>
+                    <h3 class="card-title">Механічна клавіатура</h3>
+                    <p class="card-desc">Red-свічі, RGB-підсвітка</p>
+                    <div class="card-price"><span class="price-val">3200</span> грн</div>
+
+                    <div class="counter-wrapper">
+                        <button class="counter-btn" data-action="minus">-</button>
+                        <div class="counter-current" data-counter>1</div>
+                        <button class="counter-btn" data-action="plus">+</button>
+                    </div>
+
+                    <button class="add-to-cart" data-cart>У кошик</button>
+                </div>
+
+                <!-- Картка 4 -->
+                <div class="card" data-id="04">
+                    <div class="card-img">🔋</div>
+                    <h3 class="card-title">Павербанк 20000 mAh</h3>
+                    <p class="card-desc">Швидка зарядка 65W PD</p>
+                    <div class="card-price"><span class="price-val">1850</span> грн</div>
+
+                    <div class="counter-wrapper">
+                        <button class="counter-btn" data-action="minus">-</button>
+                        <div class="counter-current" data-counter>1</div>
+                        <button class="counter-btn" data-action="plus">+</button>
+                    </div>
+
+                    <button class="add-to-cart" data-cart>У кошик</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Стовпчик 2: КОШИК -->
+        <aside class="cart-column">
+            <h2>Кошик</h2>
+            <div class="cart-empty" data-cart-empty>Кошик поки порожній</div>
+            <div class="cart-wrapper"></div>
+
+            <div class="cart-total">
+                Разом: <span class="total-price">0</span> грн
+            </div>
+            <button class="order-btn" id="orderBtn" disabled>Оформити замовлення</button>
+        </aside>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
