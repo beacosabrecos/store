@@ -3,14 +3,11 @@ const cartEmpty = document.querySelector('[data-cart-empty]');
 const totalPriceEl = document.querySelector('.total-price');
 const orderBtn = document.querySelector('#orderBtn');
 
-// Відстежуємо клік по сторінці для додавання товару в кошик
+// Відстежуємо клік по кнопці "У кошик"
 window.addEventListener('click', function (event) {
-    // Перевіряємо, чи здійснено клік по кнопці "У кошик"
     if (event.target.hasAttribute('data-cart')) {
-        // Знаходимо картку товару (батьківський елемент .card)
         const card = event.target.closest('.card');
 
-        // Збираємо дані з картки в об'єкт productInfo
         const productInfo = {
             id: card.dataset.id,
             img: card.querySelector('.card-img').innerText,
@@ -19,14 +16,12 @@ window.addEventListener('click', function (event) {
             counter: parseInt(card.querySelector('[data-counter]').innerText)
         };
 
-        // Перевіряємо, чи такий товар уже є в кошику
         const itemInCart = cartWrapper.querySelector(`[data-id="${productInfo.id}"]`);
 
         if (itemInCart) {
             const counterEl = itemInCart.querySelector('[data-counter]');
             counterEl.innerText = parseInt(counterEl.innerText) + productInfo.counter;
         } else {
-            // Шаблон обраного товару (зображення, назва, вартість, кількість)
             const cartItemHTML = `
                 <div class="cart-item" data-id="${productInfo.id}">
                     <div style="display: flex; align-items: center; gap: 10px;">
@@ -36,19 +31,19 @@ window.addEventListener('click', function (event) {
                             <div class="cart-item-price"><span class="price-val">${productInfo.price}</span> грн</div>
                         </div>
                     </div>
-                    <div class="counter-wrapper" style="margin-bottom: 0;">
-                        <button class="counter-btn" data-action="minus">-</button>
-                        <div class="counter-current" data-counter>${productInfo.counter}</div>
-                        <button class="counter-btn" data-action="plus">+</button>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div class="counter-wrapper" style="margin-bottom: 0;">
+                            <button class="counter-btn" data-action="minus">-</button>
+                            <div class="counter-current" data-counter>${productInfo.counter}</div>
+                            <button class="counter-btn" data-action="plus">+</button>
+                        </div>
+                        <button data-action="remove" title="Видалити товар" style="border: none; background: transparent; color: #ef4444; font-size: 18px; font-weight: bold; cursor: pointer; padding: 4px;">✕</button>
                     </div>
                 </div>
             `;
-
-            // Відображаємо товар у кошику
             cartWrapper.insertAdjacentHTML('beforeend', cartItemHTML);
         }
 
-        // Скидаємо лічильник на картці товару на 1
         card.querySelector('[data-counter]').innerText = '1';
 
         toggleCartStatus();
@@ -56,7 +51,6 @@ window.addEventListener('click', function (event) {
     }
 });
 
-// Показуємо або ховаємо напис "Кошик порожній"
 function toggleCartStatus() {
     if (cartWrapper.children.length > 0) {
         cartEmpty.style.display = 'none';
@@ -67,7 +61,6 @@ function toggleCartStatus() {
     }
 }
 
-// Підрахунок загальної вартості замовлення
 function calcCartPrice() {
     const cartItems = cartWrapper.querySelectorAll('.cart-item');
     let total = 0;
@@ -81,7 +74,6 @@ function calcCartPrice() {
     totalPriceEl.innerText = total;
 }
 
-// Оформлення замовлення
 orderBtn.addEventListener('click', function () {
     alert(`Дякуємо за замовлення! Загальна сума: ${totalPriceEl.innerText} грн.`);
     cartWrapper.innerHTML = '';
